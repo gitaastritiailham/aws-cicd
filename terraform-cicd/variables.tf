@@ -24,5 +24,5 @@ variable "desired_count" {
 variable "allowed_cidr" {
   description = "CIDR allowed to access HTTP (80)"
   type        = string
-  default     = "10.0.0.0/99"
+  default     = "10.0.0.0/16"
 }
