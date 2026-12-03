@@ -82,7 +82,8 @@ resource "aws_codepipeline" "main" {
       input_artifacts = ["source_output", "plan_output"] # 保存したplanを受け取る
 
       configuration = {
-        ProjectName = aws_codebuild_project.this["apply"].name
+        ProjectName   = aws_codebuild_project.this["apply"].name
+        PrimarySource = "source_output" # 複数の入力がある場合、メインのソースを指定する
       }
     }
   }
