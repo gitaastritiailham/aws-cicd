@@ -18,7 +18,7 @@ variable "container_image" {
 variable "desired_count" {
   description = "Number of task instances to run"
   type        = number
-  default     = 1
+  default     = 2
 }
 
 variable "allowed_cidr" {
