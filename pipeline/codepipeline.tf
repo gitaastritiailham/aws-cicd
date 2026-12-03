@@ -38,12 +38,13 @@ resource "aws_codepipeline" "main" {
     name = "Build"
 
     action {
-      name            = "Plan"
-      category        = "Build"
-      owner           = "AWS"
-      provider        = "CodeBuild"
-      version         = "1"
-      input_artifacts = ["source_output"]
+      name             = "Plan"
+      category         = "Build"
+      owner            = "AWS"
+      provider         = "CodeBuild"
+      version          = "1"
+      input_artifacts  = ["source_output"]
+      output_artifacts = ["plan_output"] # Planの結果（tfplan）を次のステージに渡す
 
       configuration = {
         ProjectName = aws_codebuild_project.this["plan"].name
@@ -78,7 +79,7 @@ resource "aws_codepipeline" "main" {
       owner           = "AWS"
       provider        = "CodeBuild"
       version         = "1"
-      input_artifacts = ["source_output"]
+      input_artifacts = ["source_output", "plan_output"] # 保存したplanを受け取る
 
       configuration = {
         ProjectName = aws_codebuild_project.this["apply"].name

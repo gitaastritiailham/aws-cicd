@@ -13,5 +13,8 @@ phases:
       - terraform version
   build:
     commands:
+      # Planステージで保存したtfplanを取り出す
+      - cp $CODEBUILD_SRC_DIR_plan_output/terraform-cicd/tfplan terraform-cicd/tfplan
       - terraform -chdir=terraform-cicd init -input=false
-      - terraform -chdir=terraform-cicd apply -input=false -auto-approve
+      # 承認したplanをそのまま適用する（新しくplanは作らない）
+      - terraform -chdir=terraform-cicd apply -input=false tfplan

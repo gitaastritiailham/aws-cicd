@@ -16,4 +16,8 @@ phases:
       - terraform -chdir=terraform-cicd init -input=false
       - terraform -chdir=terraform-cicd fmt -check
       - terraform -chdir=terraform-cicd validate
-      - terraform -chdir=terraform-cicd plan -input=false
+      - terraform -chdir=terraform-cicd plan -input=false -out=tfplan
+
+artifacts:
+  files:
+    - terraform-cicd/tfplan
